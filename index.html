@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мое Портфолио</title>
+    <style>
+        /* Базовые стили и сброс отступов */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        /* Контейнер для центрирования контента */
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 20px; }
+        /* Стили для шапки */
+        header {
+            background: #2c3e50; /* Темно-синий цвет */
+            color: #fff;
+            padding: 60px 0;
+            text-align: center;
+        }
+        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        header p { font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
+        /* Стили для навигации */
+        nav { background: #34495e; padding: 1rem 0; }
+        nav ul { list-style: none; text-align: center; }
+        nav ul li { display: inline; margin: 0 15px; }
+        nav a { color: #fff; text-decoration: none; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        /* Стили для основных секций */
+        section { background: #fff; margin: 20px 0; padding: 40px 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; margin-bottom: 20px; text-align: center; }
+        /* Стили для проектов */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .project-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        /* Стили для подвала */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: #fff;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Привет, я [Твое Имя]</h1>
+            <p>Фронтенд-разработчик | Программист | Студент</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#projects">Проекты</a></li>
+                <li><a href="#skills">Навыки</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="about">
+            <h2>Обо мне</h2>
+            <p>Здесь ты можешь написать краткую информацию о себе: чем занимаешься, какие технологии тебя интересуют, твои цели в разработке. Например: "Увлекаюсь веб-разработкой, изучаю JavaScript и React. Стремлюсь создавать удобные и современные интерфейсы."</p>
+        </section>
+
+        <section id="projects">
+            <h2>Мои проекты</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Название проекта 1</h3>
+                    <p>Краткое описание твоего проекта. Какие технологии использовал, какую проблему решал.</p>
+                    <a href="#">Ссылка на GitHub</a> | <a href="#">Демо</a>
+                </div>
+                <div class="project-card">
+                    <h3>Название проекта 2</h3>
+                    <p>Еще одно описание твоего крутого проекта. Не стесняйся хвастаться!</p>
+                    <a href="#">Ссылка на GitHub</a> | <a href="#">Демо</a>
+                </div>
+                <!-- Добавляй больше проектов по такому же шаблону -->
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Мои навыки</h2>
+            <p>HTML, CSS, JavaScript, Git, ... (добавь свои)</p>
+        </section>
+
+        <section id="contact">
+            <h2>Контакты</h2>
+            <p>Ты можешь связаться со мной через:</p>
+            <p>Email: <a href="mailto:tvoy@email.com">tvoy@email.com</a></p>
+            <p>GitHub: <a href="https://github.com/ТвойАккаунт" target="_blank">ТвойАккаунт</a></p>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 [Твое Имя]. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
