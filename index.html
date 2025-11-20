@@ -1,120 +1,402 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мое Портфолио</title>
-    <style>
-        /* Базовые стили и сброс отступов */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f4f4f4;
-        }
-        /* Контейнер для центрирования контента */
-        .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 20px; }
-        /* Стили для шапки */
-        header {
-            background: #2c3e50; /* Темно-синий цвет */
-            color: #fff;
-            padding: 60px 0;
-            text-align: center;
-        }
-        header h1 { font-size: 2.5rem; margin-bottom: 10px; }
-        header p { font-size: 1.2rem; max-width: 600px; margin: 0 auto; }
-        /* Стили для навигации */
-        nav { background: #34495e; padding: 1rem 0; }
-        nav ul { list-style: none; text-align: center; }
-        nav ul li { display: inline; margin: 0 15px; }
-        nav a { color: #fff; text-decoration: none; font-weight: bold; }
-        nav a:hover { text-decoration: underline; }
-        /* Стили для основных секций */
-        section { background: #fff; margin: 20px 0; padding: 40px 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        h2 { color: #2c3e50; margin-bottom: 20px; text-align: center; }
-        /* Стили для проектов */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-        .project-card {
-            border: 1px solid #ddd;
-            padding: 15px;
-            border-radius: 5px;
-            transition: transform 0.3s ease;
-        }
-        .project-card:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        /* Стили для подвала */
-        footer {
-            text-align: center;
-            padding: 20px;
-            background: #2c3e50;
-            color: #fff;
-            margin-top: 20px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirill - Developer</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Inter', sans-serif;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+      animation: float 20s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -30px); }
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(60px) saturate(200%);
+      border-radius: 32px;
+      padding: 30px;
+      margin-bottom: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 
+        0 8px 32px rgba(31, 38, 135, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: slideDown 0.6s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header:hover {
+      transform: translateY(-5px);
+      box-shadow: 
+        0 12px 48px rgba(31, 38, 135, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+
+    .avatar {
+      position: relative;
+    }
+
+    .avatar img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: rotateIn 0.8s ease;
+    }
+
+    @keyframes rotateIn {
+      from {
+        opacity: 0;
+        transform: rotate(-180deg) scale(0);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+      }
+    }
+
+    .avatar img:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 12px 48px rgba(31, 38, 135, 0.3);
+    }
+
+    .header-info {
+      flex: 1;
+    }
+
+    .name {
+      font-size: 36px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      animation: fadeIn 0.8s ease 0.2s both;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .info-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(30px);
+      border-radius: 20px;
+      padding: 20px;
+      margin-top: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .info-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .content {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(60px);
+      border-radius: 32px;
+      padding: 35px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 
+        0 8px 32px rgba(31, 38, 135, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      animation: fadeInScale 0.6s ease 0.4s both;
+    }
+
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .section h2 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .about-text {
+      font-size: 18px;
+      line-height: 1.6;
+      opacity: 0.95;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(30px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .skills {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .skill {
+      padding: 14px 28px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(40px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      font-weight: 500;
+      font-size: 16px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .skill:hover {
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateY(-10px) scale(1.08);
+      box-shadow: 0 12px 35px rgba(31, 38, 135, 0.2);
+    }
+
+    .skill img {
+      width: 28px;
+      height: 28px;
+      transition: transform 0.4s;
+    }
+
+    .skill:hover img {
+      transform: scale(1.3) rotate(10deg);
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 10px;
+    }
+
+    .lang-btn {
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(30px);
+    }
+
+    .lang-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+        gap: 20px;
+      }
+
+      .avatar img {
+        width: 90px;
+        height: 90px;
+      }
+
+      .name {
+        font-size: 28px;
+      }
+
+      .content {
+        padding: 25px 20px;
+      }
+
+      .section h2 {
+        font-size: 22px;
+      }
+
+      .about-text {
+        font-size: 16px;
+        padding: 18px;
+      }
+
+      .skills {
+        gap: 12px;
+        justify-content: center;
+      }
+
+      .skill {
+        padding: 12px 20px;
+        font-size: 15px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Привет, я [Твое Имя]</h1>
-            <p>Фронтенд-разработчик | Программист | Студент</p>
+
+  <div class="container">
+    
+    <div class="header">
+      <div class="avatar">
+        <img src="https://via.placeholder.com/100" alt="Кирилл" />
+      </div>
+      <div class="header-info">
+        <h1 class="name">Кирилл</h1>
+        <div class="info-box">
+          <div class="info-item">
+            🎂 <span class="age-title">Возраст</span>: <span class="age">11</span>
+          </div>
+          <div class="info-item">
+            🌍 <span class="country-title">Страна</span>: <span class="country">Нидерланды</span>
+          </div>
+          <div class="info-item">
+            💻 <span class="role-text">Разработчик</span>
+          </div>
         </div>
-    </header>
-
-    <nav>
-        <div class="container">
-            <ul>
-                <li><a href="#about">Обо мне</a></li>
-                <li><a href="#projects">Проекты</a></li>
-                <li><a href="#skills">Навыки</a></li>
-                <li><a href="#contact">Контакты</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <div class="container">
-        <section id="about">
-            <h2>Обо мне</h2>
-            <p>Здесь ты можешь написать краткую информацию о себе: чем занимаешься, какие технологии тебя интересуют, твои цели в разработке. Например: "Увлекаюсь веб-разработкой, изучаю JavaScript и React. Стремлюсь создавать удобные и современные интерфейсы."</p>
-        </section>
-
-        <section id="projects">
-            <h2>Мои проекты</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <h3>Название проекта 1</h3>
-                    <p>Краткое описание твоего проекта. Какие технологии использовал, какую проблему решал.</p>
-                    <a href="#">Ссылка на GitHub</a> | <a href="#">Демо</a>
-                </div>
-                <div class="project-card">
-                    <h3>Название проекта 2</h3>
-                    <p>Еще одно описание твоего крутого проекта. Не стесняйся хвастаться!</p>
-                    <a href="#">Ссылка на GitHub</a> | <a href="#">Демо</a>
-                </div>
-                <!-- Добавляй больше проектов по такому же шаблону -->
-            </div>
-        </section>
-
-        <section id="skills">
-            <h2>Мои навыки</h2>
-            <p>HTML, CSS, JavaScript, Git, ... (добавь свои)</p>
-        </section>
-
-        <section id="contact">
-            <h2>Контакты</h2>
-            <p>Ты можешь связаться со мной через:</p>
-            <p>Email: <a href="mailto:tvoy@email.com">tvoy@email.com</a></p>
-            <p>GitHub: <a href="https://github.com/ТвойАккаунт" target="_blank">ТвойАккаунт</a></p>
-        </section>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn" onclick="setLang('ru')">🇷🇺</button>
+        <button class="lang-btn" onclick="setLang('en')">🇺🇸</button>
+        <button class="lang-btn" onclick="setLang('nl')">🇳🇱</button>
+      </div>
     </div>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 [Твое Имя]. Все права защищены.</p>
+    <div class="content">
+      <div class="section">
+        <h2>💼 <span class="about-title">Обо мне</span></h2>
+        <div class="about-text">
+          <span class="about-description">Мне 11 лет, я живу в Нидерландах и увлекаюсь программированием. Создаю сайты, изучаю новые технологии и постоянно развиваюсь в IT. Люблю решать сложные задачи и создавать крутые проекты!</span>
         </div>
-    </footer>
+        
+        <h2>🌐 <span class="languages-title">Мои навыки</span></h2>
+        <div class="skills">
+          <div class="skill">
+            <img src="https://via.placeholder.com/28" alt="HTML">
+            HTML
+          </div>
+          <div class="skill">
+            <img src="https://via.placeholder.com/28" alt="CSS">
+            CSS
+          </div>
+          <div class="skill">
+            <img src="https://via.placeholder.com/28" alt="JavaScript">
+            JavaScript
+          </div>
+          <div class="skill">
+            <img src="https://via.placeholder.com/28" alt="Git">
+            Git
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const translations = {
+        ru: {
+          ageTitle: 'Возраст',
+          countryTitle: 'Страна',
+          role: 'Разработчик',
+          aboutTitle: 'Обо мне',
+          aboutDescription: 'Мне 11 лет, я живу в Нидерландах и увлекаюсь программированием. Создаю сайты, изучаю новые технологии и постоянно развиваюсь в IT. Люблю решать сложные задачи и создавать крутые проекты!',
+          languagesTitle: 'Мои навыки'
+        },
+        en: {
+          ageTitle: 'Age',
+          countryTitle: 'Country',
+          role: 'Developer',
+          aboutTitle: 'About Me',
+          aboutDescription: 'I am 11 years old, live in the Netherlands and passionate about programming. I create websites, learn new technologies and constantly develop in IT. I love solving complex problems and creating cool projects!',
+          languagesTitle: 'My Skills'
+        },
+        nl: {
+          ageTitle: 'Leeftijd',
+          countryTitle: 'Land',
+          role: 'Developer',
+          aboutTitle: 'Over Mij',
+          aboutDescription: 'Ik ben 11 jaar oud, woon in Nederland en heb een passie voor programmeren. Ik maak websites, leer nieuwe technologieën en ontwikkel me constant in IT. Ik hou van het oplossen van complexe problemen en het maken van coole projecten!',
+          languagesTitle: 'Mijn Vaardigheden'
+        }
+      };
+
+      const t = translations[lang];
+      
+      document.querySelector('.age-title').textContent = t.ageTitle;
+      document.querySelector('.country-title').textContent = t.countryTitle;
+      document.querySelector('.role-text').textContent = t.role;
+      document.querySelector('.about-title').textContent = t.aboutTitle;
+      document.querySelector('.about-description').textContent = t.aboutDescription;
+      document.querySelector('.languages-title').textContent = t.languagesTitle;
+    }
+  </script>
+
 </body>
 </html>
